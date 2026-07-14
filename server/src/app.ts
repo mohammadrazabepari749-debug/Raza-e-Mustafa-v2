@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 
 import taskRoutes from "./modules/task/task.routes";
+import habitRoutes from "./modules/habit/habit.routes";
 
 const app = express();
 
@@ -13,11 +14,12 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "🚀 Raza e Mustafa Backend is Running!",
+    message: "🚀 Raza-e-Mustafa Backend is Running!",
   });
 });
 
-// Task Routes
+// Routes
 app.use("/api/v1/tasks", taskRoutes);
+app.use("/api/v1/habits", habitRoutes);
 
 export default app;

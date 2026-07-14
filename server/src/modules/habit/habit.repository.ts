@@ -1,0 +1,81 @@
+import prisma from "../../lib/prisma";
+
+class HabitRepository {
+  async create(data: {
+    title: string;
+    description?: string;
+    category: string;
+  }) {
+    return prisma.habit.create({
+      data,
+    });
+  }
+
+  async findAll() {
+    return prisma.habit.findMany({
+      orderBy: {
+        createdAt: "desc",
+      },
+      include: {
+        logs: true,
+      },
+    });
+  }
+
+  async findById(id: number) {
+    return prisma.habit.findUnique({
+      where: {
+        id,
+      },
+      include: {
+        logs: true,
+      },
+    });
+  }
+
+  async update(
+    id: number,
+    data: {
+      title?: string;
+      description?: string;
+      category?: string;
+      isActive?: boolean;
+    }
+  ) {
+    return prisma.habit.update({
+      where: {
+        id,
+      },
+      data,
+    });
+  }
+
+  async delete(id: number) {
+    return prisma.habit.delete({
+      where: {
+        id,
+      },
+    });
+  }
+
+  async findTodayLog(habitId: number, date: Date) {
+  return prisma.habitLog.findFirst({
+    where: {
+      habitId,
+      date,
+    },
+  });
+}
+
+  async createLog(habitId: number, date: Date) {
+    return prisma.habitLog.create({
+      data: {
+        habitId,
+        date,
+        completed: true,
+      },
+    });
+  }
+}
+
+export default new HabitRepository();
