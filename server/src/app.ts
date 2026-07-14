@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 
+import taskRoutes from "./modules/task/task.routes";
+
 const app = express();
 
 // Middleware
@@ -14,5 +16,8 @@ app.get("/", (req, res) => {
     message: "🚀 Raza e Mustafa Backend is Running!",
   });
 });
+
+// Task Routes
+app.use("/api/v1/tasks", taskRoutes);
 
 export default app;
