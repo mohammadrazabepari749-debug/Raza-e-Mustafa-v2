@@ -28,10 +28,22 @@ class TaskService {
       completed?: boolean;
     }
   ) {
+    const task = await taskRepository.findById(id);
+
+    if (!task) {
+      throw new Error("Task not found.");
+    }
+
     return taskRepository.update(id, data);
   }
 
   async deleteTask(id: number) {
+    const task = await taskRepository.findById(id);
+
+    if (!task) {
+      throw new Error("Task not found.");
+    }
+
     return taskRepository.delete(id);
   }
 }
