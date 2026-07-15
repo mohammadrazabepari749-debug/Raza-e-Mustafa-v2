@@ -95,6 +95,38 @@ class HabitService {
       currentStreak: streak,
     };
   }
+
+  async getLongestStreak(id: number) {
+    const habit = await habitRepository.findById(id);
+
+    if (!habit) {
+      throw new Error("Habit not found.");
+    }
+
+    const logs = await habitRepository.getLogsByHabitId(id);
+
+    let current = 0;
+    let longest = 0;
+
+    // Process from oldest to newest
+    const orderedLogs = [...logs].reverse();
+
+    for (const log of orderedLogs) {
+      if (log.completed) {
+        current++;
+
+        if (current > longest) {
+          longest = current;
+        }
+      } else {
+        current = 0;
+      }
+    }
+
+    return {
+      longestStreak: longest,
+    };
+  }
 }
 
 export default new HabitService();
