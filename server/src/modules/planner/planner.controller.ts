@@ -139,6 +139,23 @@ class PlannerController {
       });
     }
   }
+
+  async getOverduePlans(req: Request, res: Response) {
+    try {
+      const plans = await plannerService.getOverduePlans();
+
+      return res.status(200).json({
+        success: true,
+        data: plans,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message:
+          error instanceof Error ? error.message : "Internal Server Error",
+      });
+    }
+  }
 }
 
 export default new PlannerController();

@@ -70,6 +70,13 @@ class PlannerService {
 
     return plannerRepository.getTomorrowPlans(start, end);
   }
+
+  async getOverduePlans() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return plannerRepository.getOverduePlans(today);
+  }
 }
 
 export default new PlannerService();

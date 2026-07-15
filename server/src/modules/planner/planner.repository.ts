@@ -79,6 +79,20 @@ class PlannerRepository {
       },
     });
   }
+
+  async getOverduePlans(today: Date) {
+    return prisma.planner.findMany({
+      where: {
+        date: {
+          lt: today,
+        },
+        completed: false,
+      },
+      orderBy: {
+        date: "asc",
+      },
+    });
+  }
 }
 
 export default new PlannerRepository();
