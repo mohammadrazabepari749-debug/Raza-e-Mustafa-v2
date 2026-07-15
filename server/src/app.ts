@@ -3,6 +3,7 @@ import cors from "cors";
 
 import taskRoutes from "./modules/task/task.routes";
 import habitRoutes from "./modules/habit/habit.routes";
+import plannerRoutes from "./modules/planner/planner.routes";
 
 const app = express();
 
@@ -21,5 +22,6 @@ app.get("/", (req, res) => {
 // Routes
 app.use("/api/v1/tasks", taskRoutes);
 app.use("/api/v1/habits", habitRoutes);
+app.use("/api/v1/planner", plannerRoutes);
 
 export default app;
