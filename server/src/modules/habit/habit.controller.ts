@@ -119,6 +119,25 @@ class HabitController {
       });
     }
   }
+
+  async getCurrentStreak(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
+
+      const streak = await habitService.getCurrentStreak(id);
+
+      return res.status(200).json({
+        success: true,
+        data: streak,
+      });
+    } catch (error) {
+      return res.status(400).json({
+        success: false,
+        message:
+          error instanceof Error ? error.message : "Something went wrong",
+      });
+    }
+  }
 }
 
 export default new HabitController();

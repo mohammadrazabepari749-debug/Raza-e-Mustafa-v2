@@ -59,13 +59,13 @@ class HabitRepository {
   }
 
   async findTodayLog(habitId: number, date: Date) {
-  return prisma.habitLog.findFirst({
-    where: {
-      habitId,
-      date,
-    },
-  });
-}
+    return prisma.habitLog.findFirst({
+      where: {
+        habitId,
+        date,
+      },
+    });
+  }
 
   async createLog(habitId: number, date: Date) {
     return prisma.habitLog.create({
@@ -73,6 +73,17 @@ class HabitRepository {
         habitId,
         date,
         completed: true,
+      },
+    });
+  }
+
+  async getLogsByHabitId(habitId: number) {
+    return prisma.habitLog.findMany({
+      where: {
+        habitId,
+      },
+      orderBy: {
+        date: "desc",
       },
     });
   }

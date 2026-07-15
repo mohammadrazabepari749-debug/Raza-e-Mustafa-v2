@@ -71,6 +71,30 @@ class HabitService {
 
     return habitRepository.createLog(id, today);
   }
+
+  async getCurrentStreak(id: number) {
+    const habit = await habitRepository.findById(id);
+
+    if (!habit) {
+      throw new Error("Habit not found.");
+    }
+
+    const logs = await habitRepository.getLogsByHabitId(id);
+
+    let streak = 0;
+
+    for (const log of logs) {
+      if (log.completed) {
+        streak++;
+      } else {
+        break;
+      }
+    }
+
+    return {
+      currentStreak: streak,
+    };
+  }
 }
 
 export default new HabitService();
