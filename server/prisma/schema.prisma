@@ -17,7 +17,7 @@ model Habit {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  logs         HabitLog[]
+  logs HabitLog[]
 }
 
 model HabitLog {
@@ -27,8 +27,8 @@ model HabitLog {
 
   createdAt DateTime @default(now())
 
-  habitId   Int
-  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  habitId Int
+  habit   Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
 
   @@unique([habitId, date])
 }
@@ -40,6 +40,20 @@ model Planner {
   date        DateTime
   completed   Boolean  @default(false)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Namaz {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @unique
+
+  fajr      Boolean  @default(false)
+  dhuhr     Boolean  @default(false)
+  asr       Boolean  @default(false)
+  maghrib   Boolean  @default(false)
+  isha      Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

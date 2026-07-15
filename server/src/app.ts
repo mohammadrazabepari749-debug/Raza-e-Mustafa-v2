@@ -4,7 +4,8 @@ import cors from "cors";
 import taskRoutes from "./modules/task/task.routes";
 import habitRoutes from "./modules/habit/habit.routes";
 import plannerRoutes from "./modules/planner/planner.routes";
-
+import dashboardRoutes from "./modules/dashboard/dashboard.routes";
+import namazRoutes from "./modules/namaz/namaz.routes";
 const app = express();
 
 // Middleware
@@ -23,5 +24,6 @@ app.get("/", (req, res) => {
 app.use("/api/v1/tasks", taskRoutes);
 app.use("/api/v1/habits", habitRoutes);
 app.use("/api/v1/planner", plannerRoutes);
-
+app.use("/api/v1/dashboard", dashboardRoutes);
+app.use("/api/v1/namaz", namazRoutes);
 export default app;
