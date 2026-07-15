@@ -6,7 +6,9 @@ const router = Router();
 router.post("/today", namazController.createTodayNamaz);
 router.get("/today", namazController.getTodayNamaz);
 
-// Mark any prayer
 router.put("/today/:prayer", namazController.markPrayer);
+
+router.get("/statistics", namazController.getStatistics);
+router.get("/streak", namazController.getStreak);
 
 export default router;

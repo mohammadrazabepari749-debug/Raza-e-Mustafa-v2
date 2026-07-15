@@ -56,6 +56,14 @@ class NamazRepository {
       },
     });
   }
+
+  async findAll() {
+    return prisma.namaz.findMany({
+      orderBy: {
+        date: "desc",
+      },
+    });
+  }
 }
 
 export default new NamazRepository();

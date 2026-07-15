@@ -57,3 +57,16 @@ model Namaz {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+model Quran {
+  id            Int      @id @default(autoincrement())
+  date          DateTime @unique
+
+  pagesRead     Int      @default(0)
+  ayahsRead     Int      @default(0)
+  minutesRead   Int      @default(0)
+
+  goalCompleted Boolean  @default(false)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
