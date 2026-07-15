@@ -106,6 +106,21 @@ class HabitRepository {
       },
     });
   }
+
+  async getCalendar(habitId: number) {
+    return prisma.habitLog.findMany({
+      where: {
+        habitId,
+      },
+      select: {
+        date: true,
+        completed: true,
+      },
+      orderBy: {
+        date: "asc",
+      },
+    });
+  }
 }
 
 export default new HabitRepository();

@@ -155,18 +155,14 @@ class HabitService {
           (1000 * 60 * 60 * 24)
       ) + 1;
 
-    const completedDays = logs.filter(
-      (log) => log.completed
-    ).length;
+    const completedDays = logs.filter((log) => log.completed).length;
 
     const missedDays = totalDays - completedDays;
 
     const completionRate =
       totalDays === 0
         ? 0
-        : Number(
-            ((completedDays / totalDays) * 100).toFixed(2)
-          );
+        : Number(((completedDays / totalDays) * 100).toFixed(2));
 
     return {
       totalDays,
@@ -174,6 +170,16 @@ class HabitService {
       missedDays,
       completionRate,
     };
+  }
+
+  async getCalendar(id: number) {
+    const habit = await habitRepository.findById(id);
+
+    if (!habit) {
+      throw new Error("Habit not found.");
+    }
+
+    return habitRepository.getCalendar(id);
   }
 }
 
