@@ -108,7 +108,6 @@ class HabitService {
     let current = 0;
     let longest = 0;
 
-    // Process from oldest to newest
     const orderedLogs = [...logs].reverse();
 
     for (const log of orderedLogs) {
@@ -125,6 +124,55 @@ class HabitService {
 
     return {
       longestStreak: longest,
+    };
+  }
+
+  async getMonthlyStats(id: number) {
+    const habit = await habitRepository.findById(id);
+
+    if (!habit) {
+      throw new Error("Habit not found.");
+    }
+
+    const createdDate = new Date(habit.createdAt);
+    const today = new Date();
+
+    const startDate = new Date(createdDate);
+    startDate.setHours(0, 0, 0, 0);
+
+    const endDate = new Date(today);
+    endDate.setHours(23, 59, 59, 999);
+
+    const logs = await habitRepository.getLogsForMonth(
+      id,
+      startDate,
+      endDate
+    );
+
+    const totalDays =
+      Math.floor(
+        (endDate.getTime() - startDate.getTime()) /
+          (1000 * 60 * 60 * 24)
+      ) + 1;
+
+    const completedDays = logs.filter(
+      (log) => log.completed
+    ).length;
+
+    const missedDays = totalDays - completedDays;
+
+    const completionRate =
+      totalDays === 0
+        ? 0
+        : Number(
+            ((completedDays / totalDays) * 100).toFixed(2)
+          );
+
+    return {
+      totalDays,
+      completedDays,
+      missedDays,
+      completionRate,
     };
   }
 }

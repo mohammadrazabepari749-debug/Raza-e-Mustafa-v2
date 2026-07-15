@@ -87,6 +87,25 @@ class HabitRepository {
       },
     });
   }
+
+  async getLogsForMonth(
+    habitId: number,
+    startDate: Date,
+    endDate: Date
+  ) {
+    return prisma.habitLog.findMany({
+      where: {
+        habitId,
+        date: {
+          gte: startDate,
+          lte: endDate,
+        },
+      },
+      orderBy: {
+        date: "asc",
+      },
+    });
+  }
 }
 
 export default new HabitRepository();

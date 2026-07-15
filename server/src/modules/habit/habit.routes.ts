@@ -10,9 +10,10 @@ router.get("/:id", habitController.getHabitById);
 router.put("/:id", habitController.updateHabit);
 router.delete("/:id", habitController.deleteHabit);
 
-// Habit Business Logic
+// Business Logic
 router.post("/:id/check-in", habitController.checkInHabit);
 router.get("/:id/streak", habitController.getCurrentStreak);
 router.get("/:id/longest-streak", habitController.getLongestStreak);
+router.get("/:id/monthly-stats", habitController.getMonthlyStats);
 
 export default router;
