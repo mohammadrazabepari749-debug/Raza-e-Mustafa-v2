@@ -21,14 +21,23 @@ model Habit {
 }
 
 model HabitLog {
-  id        Int      @id @default(autoincrement())
-  date      DateTime
-  completed Boolean  @default(false)
+  id            Int       @id @default(autoincrement())
 
-  createdAt DateTime @default(now())
+  // The day this log belongs to
+  date          DateTime
 
-  habitId Int
-  habit   Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  // Whether the habit was completed on that day
+  completed     Boolean   @default(false)
+
+  // Exact time the user completed the habit
+  completedAt   DateTime?
+
+  createdAt     DateTime  @default(now())
+
+  updatedAt     DateTime  @default(now()) @updatedAt
+
+  habitId       Int
+  habit         Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
 
   @@unique([habitId, date])
 }
@@ -40,8 +49,8 @@ model Planner {
   date        DateTime
   completed   Boolean  @default(false)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Namaz {
@@ -57,16 +66,15 @@ model Namaz {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
 model Quran {
-  id            Int      @id @default(autoincrement())
-  date          DateTime @unique
+  id          Int      @id @default(autoincrement())
+  date        DateTime @unique
 
-  pagesRead     Int      @default(0)
-  ayahsRead     Int      @default(0)
-  minutesRead   Int      @default(0)
+  pagesRead   Int      @default(0)
+  juz         Int      @default(1)
+  completed   Boolean  @default(false)
 
-  goalCompleted Boolean  @default(false)
-
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

@@ -87,6 +87,26 @@ class PlannerController {
     }
   }
 
+  async completePlanner(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
+
+      const planner = await plannerService.completePlanner(id);
+
+      return res.status(200).json({
+        success: true,
+        message: "Planner completed successfully.",
+        data: planner,
+      });
+    } catch (error) {
+      return res.status(400).json({
+        success: false,
+        message:
+          error instanceof Error ? error.message : "Something went wrong",
+      });
+    }
+  }
+
   async deletePlanner(req: Request, res: Response) {
     try {
       const id = Number(req.params.id);

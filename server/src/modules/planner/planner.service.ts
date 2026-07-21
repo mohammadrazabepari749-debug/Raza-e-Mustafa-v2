@@ -39,6 +39,18 @@ class PlannerService {
     return plannerRepository.update(id, data);
   }
 
+  async completePlanner(id: number) {
+    const planner = await plannerRepository.findById(id);
+
+    if (!planner) {
+      throw new Error("Planner not found.");
+    }
+
+    return plannerRepository.update(id, {
+      completed: true,
+    });
+  }
+
   async deletePlanner(id: number) {
     const planner = await plannerRepository.findById(id);
 

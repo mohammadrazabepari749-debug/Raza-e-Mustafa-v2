@@ -15,6 +15,7 @@ router.get("/overdue", plannerController.getOverduePlans);
 // CRUD by ID
 router.get("/:id", plannerController.getPlannerById);
 router.put("/:id", plannerController.updatePlanner);
+router.patch("/:id/complete", plannerController.completePlanner);
 router.delete("/:id", plannerController.deletePlanner);
 
 export default router;

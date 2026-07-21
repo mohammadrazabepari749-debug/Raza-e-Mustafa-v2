@@ -17,21 +17,12 @@ class QuranRepository {
     });
   }
 
-  async findById(id: number) {
-    return prisma.quran.findUnique({
-      where: {
-        id,
-      },
-    });
-  }
-
   async update(
     id: number,
     data: {
       pagesRead?: number;
-      ayahsRead?: number;
-      minutesRead?: number;
-      goalCompleted?: boolean;
+      juz?: number;
+      completed?: boolean;
     }
   ) {
     return prisma.quran.update({

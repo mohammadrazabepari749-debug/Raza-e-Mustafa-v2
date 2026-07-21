@@ -17,7 +17,11 @@ class HabitRepository {
         createdAt: "desc",
       },
       include: {
-        logs: true,
+        logs: {
+          orderBy: {
+            date: "desc",
+          },
+        },
       },
     });
   }
@@ -28,7 +32,11 @@ class HabitRepository {
         id,
       },
       include: {
-        logs: true,
+        logs: {
+          orderBy: {
+            date: "desc",
+          },
+        },
       },
     });
   }
@@ -59,20 +67,33 @@ class HabitRepository {
   }
 
   async findTodayLog(habitId: number, date: Date) {
-    return prisma.habitLog.findFirst({
+    return prisma.habitLog.findUnique({
       where: {
-        habitId,
-        date,
+        habitId_date: {
+          habitId,
+          date,
+        },
       },
     });
   }
 
-  async createLog(habitId: number, date: Date) {
-    return prisma.habitLog.create({
-      data: {
+  async upsertTodayLog(habitId: number, date: Date) {
+    return prisma.habitLog.upsert({
+      where: {
+        habitId_date: {
+          habitId,
+          date,
+        },
+      },
+      update: {
+        completed: true,
+        completedAt: new Date(),
+      },
+      create: {
         habitId,
         date,
         completed: true,
+        completedAt: new Date(),
       },
     });
   }
@@ -115,6 +136,7 @@ class HabitRepository {
       select: {
         date: true,
         completed: true,
+        completedAt: true,
       },
       orderBy: {
         date: "asc",

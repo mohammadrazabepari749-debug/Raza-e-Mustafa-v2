@@ -71,6 +71,23 @@ class QuranController {
       });
     }
   }
+
+  async getStreak(req: Request, res: Response) {
+    try {
+      const streak = await quranService.getStreak();
+
+      return res.status(200).json({
+        success: true,
+        data: streak,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message:
+          error instanceof Error ? error.message : "Internal Server Error",
+      });
+    }
+  }
 }
 
 export default new QuranController();

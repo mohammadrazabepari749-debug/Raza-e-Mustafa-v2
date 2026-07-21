@@ -28,9 +28,8 @@ class QuranService {
 
   async updateTodayQuran(data: {
     pagesRead?: number;
-    ayahsRead?: number;
-    minutesRead?: number;
-    goalCompleted?: boolean;
+    juz?: number;
+    completed?: boolean;
   }) {
     const today = getStartOfToday();
 
@@ -40,7 +39,11 @@ class QuranService {
       quran = await quranRepository.createToday(today);
     }
 
-    return quranRepository.update(quran.id, data);
+    return quranRepository.update(quran.id, {
+      pagesRead: data.pagesRead,
+      juz: data.juz,
+      completed: data.completed,
+    });
   }
 
   async getStatistics() {
@@ -48,32 +51,43 @@ class QuranService {
 
     const daysTracked = records.length;
 
-    let pagesRead = 0;
-    let ayahsRead = 0;
-    let minutesRead = 0;
-    let completedGoals = 0;
+    const totalPages = records.reduce(
+      (sum, record) => sum + record.pagesRead,
+      0
+    );
 
-    for (const record of records) {
-      pagesRead += record.pagesRead;
-      ayahsRead += record.ayahsRead;
-      minutesRead += record.minutesRead;
+    const completedDays = records.filter(
+      (record) => record.completed
+    ).length;
 
-      if (record.goalCompleted) {
-        completedGoals++;
-      }
-    }
-
-    const goalCompletionRate =
+    const completionRate =
       daysTracked === 0
         ? 0
-        : Number(((completedGoals / daysTracked) * 100).toFixed(2));
+        : Number(((completedDays / daysTracked) * 100).toFixed(2));
 
     return {
       daysTracked,
-      pagesRead,
-      ayahsRead,
-      minutesRead,
-      goalCompletionRate,
+      totalPages,
+      completedDays,
+      completionRate,
+    };
+  }
+
+  async getStreak() {
+    const records = await quranRepository.findAll();
+
+    let currentStreak = 0;
+
+    for (const record of records) {
+      if (record.completed) {
+        currentStreak++;
+      } else {
+        break;
+      }
+    }
+
+    return {
+      currentStreak,
     };
   }
 }
