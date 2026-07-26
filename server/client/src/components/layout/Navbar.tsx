@@ -8,7 +8,7 @@ const menuItems = [
   { name: "Habits", path: "/habits" },
   { name: "Namaz", path: "/namaz" },
   { name: "Quran", path: "/quran" },
-  { name: "📿 Durood", path: "/durood-sharif" },
+  { name: "📿 Durood Sharif", path: "/durood-sharif" },
   { name: "Analytics", path: "/analytics" },
   { name: "Settings", path: "/settings" },
 ];
