@@ -7,6 +7,7 @@ import Planner from "../pages/Planner";
 import Habits from "../pages/Habits";
 import Namaz from "../pages/Namaz";
 import Quran from "../pages/Quran";
+import DuroodSharif from "../pages/Durood Sharif";
 import Analytics from "../pages/Analytics";
 import Settings from "../pages/Settings";
 import NotFound from "../pages/Notfound";
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
         path: "quran",
         element: <Quran />,
       },
+      {
+  path: "durood-sharif",
+  element: <DuroodSharif />,
+},
       {
   path: "analytics",
   element: <Analytics />,
