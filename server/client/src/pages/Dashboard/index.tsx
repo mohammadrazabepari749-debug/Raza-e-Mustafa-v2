@@ -14,63 +14,66 @@ import StatCard from "../../components/dashboard/StatCard";
 import OverallProgress from "../../components/dashboard/OverallProgress";
 
 function Dashboard() {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["dashboard"],
     queryFn: getDashboard,
   });
 
   if (isLoading) {
-    return <p>Loading dashboard...</p>;
+    return (
+      <div className="flex h-64 items-center justify-center">
+        <p className="text-lg font-semibold text-gray-500">Loading dashboard...</p>
+      </div>
+    );
   }
 
-  if (error || !data) {
-    return <p>Failed to load dashboard.</p>;
-  }
+  const plannerToday = data?.data?.planner?.today?.length ?? 0;
+  const habitsActive = data?.data?.habits?.active ?? 0;
+  const habitsCompleted = data?.data?.habits?.completedToday ?? 0;
+  const completionRate = data?.data?.statistics?.completionRate ?? 0;
 
   return (
     <div className="space-y-8">
-  <Hero />
+      <Hero />
 
-  <DailyAyahCard />
+      <DailyAyahCard />
 
-  <section>
-        <h2 className="mb-6 text-3xl font-bold">
+      <section>
+        <h2 className="mb-6 text-3xl font-bold text-gray-800">
           Dashboard Overview
         </h2>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Today's Tasks"
-            value={data.data.planner.today.length}
+            value={plannerToday}
             icon={ClipboardList}
           />
 
           <StatCard
             title="Active Habits"
-            value={data.data.habits.active}
+            value={habitsActive}
             icon={Flame}
             color="text-green-600"
           />
 
           <StatCard
             title="Today's Completed Habits"
-            value={data.data.habits.completedToday}
+            value={habitsCompleted}
             icon={CheckCircle}
             color="text-orange-500"
           />
 
           <StatCard
             title="Completion Rate"
-            value={`${data.data.statistics.completionRate}%`}
+            value={`${completionRate}%`}
             icon={Target}
             color="text-purple-600"
           />
         </div>
       </section>
 
-      <OverallProgress
-        completionRate={data.data.statistics.completionRate}
-      />
+      <OverallProgress completionRate={completionRate} />
     </div>
   );
 }

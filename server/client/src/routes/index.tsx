@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import MainLayout from "../components/layout/MainLayout";
 
@@ -10,13 +10,11 @@ import Quran from "../pages/Quran";
 import DuroodSharif from "../pages/Durood Sharif";
 import Analytics from "../pages/Analytics";
 import Settings from "../pages/Settings";
-import NotFound from "../pages/Notfound";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
-    errorElement: <NotFound />,
     children: [
       {
         index: true,
@@ -39,16 +37,20 @@ const router = createBrowserRouter([
         element: <Quran />,
       },
       {
-  path: "durood-sharif",
-  element: <DuroodSharif />,
-},
+        path: "durood-sharif",
+        element: <DuroodSharif />,
+      },
       {
-  path: "analytics",
-  element: <Analytics />,
-},
+        path: "analytics",
+        element: <Analytics />,
+      },
       {
         path: "settings",
         element: <Settings />,
+      },
+      {
+        path: "*",
+        element: <Navigate to="/" replace />,
       },
     ],
   },
